@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia do site</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #333; background: #f6f6f8; }
+  .msg { text-align: center; padding: 24px; max-width: 420px; }
+  .msg b { display: block; font-size: 20px; margin-bottom: 8px; }
+  .gira { width: 32px; height: 32px; margin: 0 auto; border: 3px solid #ddd; border-top-color: #888; border-radius: 50%; animation: g 0.8s linear infinite; }
+  @keyframes g { to { transform: rotate(360deg); } }
+</style>
+<script src="config.js"></script>
+<script src="motor.js"></script>
+</head>
+<body>
+<div class="msg" id="msg"><div class="gira" aria-label="Carregando"></div></div>
+<script>
+// Página pública das prévias.
+//   ?p=<código>          mostra a prévia de um lead (dados vêm do Supabase)
+//   ?demo=<template>     mostra o template com os dados de exemplo (usado na Biblioteca)
+(async () => {
+  'use strict';
+  const qs = new URLSearchParams(location.search);
+  const base = new URL('./', location.href).href;
+  const cfg = window.PREVIAS_CONFIG || {};
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const falha = (titulo, txt) => { document.getElementById('msg').innerHTML = ''; const b = document.createElement('b'); b.textContent = titulo; const p = document.createElement('p'); p.textContent = txt; document.getElementById('msg').append(b, p); };
+
+  async function buscaPrevia(slug) {
+    if (local) { // teste no computador: lê o Supabase falso do app Negócios
+      try { const db = JSON.parse(localStorage.getItem('neg-teste-db-v1') || '{}'); const r = (db.previas || []).find((x) => x.slug === slug); if (r) return r; } catch (e) { /* sem teste */ }
+    }
+    if (!cfg.url || !cfg.anonKey) return null;
+    const r = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/previa_por_slug', { method: 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ s: slug }) });
+    if (!r.ok) return null; const d = await r.json(); return Array.isArray(d) ? d[0] || null : d;
+  }
+
+  try {
+    const cat = await (await fetch(base + 'catalogo.json', { cache: 'no-cache' })).json();
+    let tplId, dados, vendedor = '';
+    if (qs.get('p')) {
+      const pv = await buscaPrevia(qs.get('p').trim().toLowerCase().replace(/[^a-z0-9-]/g, ''));
+      if (!pv) { falha('Prévia não encontrada', 'Confira o link que você recebeu.'); return; }
+      tplId = pv.template; dados = pv.dados || {}; vendedor = pv.vendedor_whats || '';
+    } else if (qs.get('demo')) { tplId = qs.get('demo'); dados = {}; }
+    else { falha('Prévia de site', 'Abra pelo link que você recebeu.'); return; }
+    const meta = cat.templates.find((t) => t.id === tplId);
+    if (!meta) { falha('Prévia indisponível', 'Este modelo não existe mais.'); return; }
+    const tpl = await (await fetch(`${base}templates/${tplId}/index.html`, { cache: 'no-cache' })).text();
+    let html = Previa.render(tpl, dados, base, meta);
+    html = html.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
+    const zap = Previa.whatsLink(vendedor, 'Olá! Vi a prévia do site e quero saber mais.');
+    if (zap) html = html.replace('</body>', `<a href="${Previa.esc(zap)}" target="_blank" rel="noopener" style="position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(17,17,20,.86);color:#fff;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(8px)">Prévia do seu novo site · <u>Quero este site</u></a></body>`);
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    falha('Não consegui abrir a prévia', 'Tente de novo em instantes.');
+  }
+})();
+</script>
+</body>
+</html>

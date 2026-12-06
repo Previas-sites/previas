@@ -1,0 +1,37 @@
+{
+  "nichos": [
+    { "id": "odonto", "nome": "Odontologia" },
+    { "id": "estetica", "nome": "Clínica de estética" },
+    { "id": "salao", "nome": "Salão de beleza" }
+  ],
+  "templates": [
+    {
+      "id": "odonto-a",
+      "nicho": "odonto",
+      "nome": "Sorriso Clean",
+      "descricao": "Claro e acolhedor. Foto grande no topo, tratamentos em cartões e mapa no fim.",
+      "thumb": "templates/odonto-a/thumb.png",
+      "fotos": [],
+      "padrao": {
+        "nome": "Clínica Sorriso Vivo",
+        "cidade": "Campinas",
+        "whats": "",
+        "insta": "",
+        "endereco": "",
+        "horario": "Segunda a sexta, 8h às 19h · Sábado, 8h às 12h",
+        "responsavel": "",
+        "registro": "",
+        "cores": { "primaria": "#1f8a9e" },
+        "fotos": { "hero": "", "sobre": "", "galeria": [] },
+        "servicos": [
+          { "nome": "Clínica geral", "desc": "Consultas, restaurações e o cuidado do dia a dia para manter seus dentes saudáveis.", "ic": "dente" },
+          { "nome": "Limpeza e prevenção", "desc": "Limpeza profissional e orientação para evitar problemas antes que eles apareçam.", "ic": "escova" },
+          { "nome": "Clareamento", "desc": "Dentes mais brancos com técnica segura, acompanhada de perto pelo dentista.", "ic": "brilho" },
+          { "nome": "Ortodontia", "desc": "Aparelhos fixos e alinhadores para corrigir a posição dos dentes e a mordida.", "ic": "alinhador" },
+          { "nome": "Implantes", "desc": "Reposição de dentes perdidos com implantes que devolvem função e confiança.", "ic": "implante" },
+          { "nome": "Estética dental", "desc": "Lentes, facetas e ajustes finos para um sorriso harmonioso e natural.", "ic": "sorriso" }
+        ]
+      }
+    }
+  ]
+}

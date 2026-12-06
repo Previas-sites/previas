@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="{{cor_css}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} · Dentista em {{cidade}}</title>
+<meta name="description" content="{{nome}}: clínica odontológica em {{cidade}}. Agende sua avaliação pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #15222e; background: #fff; line-height: 1.6; font-size: 17px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.w { width: min(1160px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
+p { margin: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c1-forte); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+.lead { color: #4b5b69; font-size: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-p { background: var(--c1-forte); color: var(--sobre-c1); box-shadow: 0 10px 24px -10px var(--c1-forte); }
+.btn-p:hover { background: var(--c1-escura); }
+.btn-s { background: var(--c1-suave); color: var(--c1-escura); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+:focus-visible { outline: 3px solid var(--c1); outline-offset: 3px; border-radius: 8px; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid rgba(21,34,46,.06); }
+.topo .w { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.marca img { height: 46px; width: auto; max-width: 180px; object-fit: contain; }
+.marca .sg { width: 44px; height: 44px; border-radius: 14px; background: var(--c1-forte); color: var(--sobre-c1); display: grid; place-items: center; font-weight: 800; font-size: 17px; flex: none; }
+.marca b { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu { display: flex; align-items: center; gap: 30px; }
+.menu a { text-decoration: none; font-weight: 600; font-size: 15px; color: #3c4a57; }
+.menu a:hover { color: var(--c1-forte); }
+.menu .btn { min-height: 44px; padding: 0 20px; font-size: 15px; color: var(--sobre-c1); }
+@media (max-width: 860px) { .menu a:not(.btn) { display: none; } }
+
+/* hero */
+.hero { position: relative; padding: 64px 0 90px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto auto; width: 62%; height: 100%; background: radial-gradient(ellipse at 70% 30%, var(--c1-clara), rgba(255,255,255,0) 65%); z-index: -1; }
+.hero .w { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 62px); font-weight: 800; margin: 18px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--c1-forte); }
+.hero .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin: 32px 0 34px; }
+.selos { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 0; list-style: none; color: #3c4a57; font-weight: 600; font-size: 15px; }
+.selos li { display: flex; align-items: center; gap: 8px; }
+.selos li svg { width: 20px; height: 20px; flex: none; }
+.hero-foto { position: relative; }
+.hero-foto .f { aspect-ratio: 4 / 4.6; border-radius: 36px; overflow: hidden; background: linear-gradient(150deg, var(--c1-clara), var(--c1) 140%); box-shadow: 0 30px 60px -30px rgba(21,34,46,.35); }
+.hero-foto .f img { width: 100%; height: 100%; object-fit: cover; }
+.arte { width: 100%; height: 100%; display: grid; place-items: center; }
+.arte svg { width: 46%; color: #fff; opacity: .9; filter: drop-shadow(0 12px 30px rgba(0,0,0,.15)); }
+.flut { position: absolute; left: -28px; bottom: 34px; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 20px; padding: 16px 20px; box-shadow: 0 20px 44px -18px rgba(21,34,46,.35); text-decoration: none; }
+.flut .i { width: 46px; height: 46px; border-radius: 14px; background: #25d366; color: #fff; display: grid; place-items: center; flex: none; }
+.flut .i svg { width: 24px; height: 24px; }
+.flut b { display: block; font-size: 15px; } .flut small { color: #5d6b78; font-size: 13px; }
+@media (max-width: 900px) {
+  .hero { padding: 36px 0 64px; }
+  .hero .w { grid-template-columns: 1fr; gap: 40px; }
+  .hero-foto { max-width: 480px; }
+  .flut { left: 14px; bottom: 14px; }
+}
+
+/* seções */
+section { padding: 96px 0; }
+.sec-h { max-width: 640px; margin-bottom: 52px; }
+.sec-h h2 { margin: 14px 0 16px; }
+.centro { text-align: center; margin-inline: auto; }
+.suave { background: var(--c1-suave); }
+
+/* tratamentos */
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cart { background: #fff; border: 1px solid rgba(21,34,46,.08); border-radius: 24px; padding: 30px 28px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.cart:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(21,34,46,.28); border-color: transparent; }
+.cart h3 { font-size: 20px; font-weight: 700; margin: 20px 0 10px; }
+.cart p { color: #56646f; font-size: 16px; }
+.ic { width: 56px; height: 56px; border-radius: 18px; background: var(--c1-clara); display: grid; place-items: center; }
+.ic svg { width: 28px; height: 28px; }
+@media (max-width: 960px) { .grade { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grade { grid-template-columns: 1fr; } section { padding: 72px 0; } }
+
+/* sobre */
+.sobre .w { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+.sobre .f { aspect-ratio: 5 / 6; border-radius: 32px; overflow: hidden; background: linear-gradient(200deg, var(--c1-clara), var(--c1) 160%); }
+.sobre .f img { width: 100%; height: 100%; object-fit: cover; }
+.sobre .txt p + p { margin-top: 16px; }
+.sobre h2 { margin: 14px 0 22px; }
+.resp { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(21,34,46,.1); }
+.resp .sg { width: 48px; height: 48px; border-radius: 50%; background: var(--c1-clara); color: var(--c1-escura); display: grid; place-items: center; font-weight: 800; }
+.resp b { display: block; } .resp small { color: #5d6b78; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.nums div { background: var(--c1-suave); border-radius: 18px; padding: 18px; }
+.nums b { display: block; font-size: 15px; color: var(--c1-escura); } .nums span { font-size: 14px; color: #56646f; }
+@media (max-width: 900px) { .sobre .w { grid-template-columns: 1fr; gap: 40px; } .sobre .f { max-width: 460px; aspect-ratio: 4 / 3; } .nums { grid-template-columns: 1fr; } }
+
+/* passos */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: p; }
+.passo { position: relative; background: #fff; border-radius: 24px; padding: 34px 28px 30px; }
+.passo .n { font-size: 15px; font-weight: 800; color: var(--c1-forte); }
+.passo h3 { font-size: 20px; margin: 12px 0 8px; } .passo p { color: #56646f; font-size: 16px; }
+@media (max-width: 860px) { .passos { grid-template-columns: 1fr; } }
+
+/* galeria */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+
+/* contato */
+.contato .w { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: stretch; }
+.infos { list-style: none; padding: 0; margin: 30px 0 34px; display: grid; gap: 20px; }
+.infos li { display: flex; gap: 16px; }
+.infos .i { width: 46px; height: 46px; border-radius: 14px; background: var(--c1-clara); color: var(--c1-escura); display: grid; place-items: center; flex: none; }
+.infos .i svg { width: 22px; height: 22px; }
+.infos b { display: block; font-size: 15px; } .infos span, .infos a { color: #4b5b69; text-decoration: none; }
+.infos a:hover { color: var(--c1-forte); }
+.mapa { border-radius: 28px; overflow: hidden; min-height: 380px; background: var(--c1-suave); display: grid; place-items: center; text-align: center; color: #5d6b78; padding: 0; }
+.mapa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+@media (max-width: 900px) { .contato .w { grid-template-columns: 1fr; } }
+
+/* chamada final */
+.cta { padding: 0 0 96px; }
+.cta .box { background: var(--c1-forte); color: var(--sobre-c1); border-radius: 36px; padding: clamp(40px, 6vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.cta .box::after { content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.cta h2 { max-width: 560px; } .cta p { opacity: .85; margin-top: 12px; max-width: 520px; }
+.cta .btn { background: #fff; color: var(--c1-escura); position: relative; z-index: 1; }
+
+/* rodapé */
+.rodape { border-top: 1px solid rgba(21,34,46,.08); padding: 34px 0; color: #5d6b78; font-size: 14px; }
+.rodape .w { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rodape a { text-decoration: none; font-weight: 600; } .rodape a:hover { color: var(--c1-forte); }
+
+/* botão do WhatsApp fixo */
+.zap { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 62px; height: 62px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -10px rgba(0,0,0,.4); transition: transform .2s; }
+.zap:hover { transform: scale(1.07); }
+.zap svg { width: 32px; height: 32px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="w">
+    <a class="marca" href="#inicio" aria-label="{{nome}}: início">
+      {{#logo}}<img src="{{logo}}" alt="{{nome}}">{{/logo}}
+      {{^logo}}<span class="sg" aria-hidden="true">{{sigla}}</span><b>{{nome}}</b>{{/logo}}
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#sobre">A clínica</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-p" href="{{whats_link}}" target="_blank" rel="noopener">Agendar consulta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="w">
+      <div>
+        <span class="eyebrow">Clínica odontológica em {{cidade}}</span>
+        <h1>Seu sorriso merece <em>cuidado de verdade.</em></h1>
+        <p class="lead">Na {{nome}}, cada tratamento começa com uma conversa: entendemos o que você precisa, explicamos cada passo e cuidamos de você sem pressa.</p>
+        <div class="acoes">
+          <a class="btn btn-p" href="{{whats_link}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Agendar avaliação</a>
+          <a class="btn btn-s" href="#tratamentos">Ver tratamentos</a>
+        </div>
+        <ul class="selos">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="{{cor1_clara}}"/><path d="m6 10 3 3 5-6" fill="none" stroke="{{cor1_escura}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Atendimento humanizado</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="{{cor1_clara}}"/><path d="m6 10 3 3 5-6" fill="none" stroke="{{cor1_escura}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ambiente confortável</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="{{cor1_clara}}"/><path d="m6 10 3 3 5-6" fill="none" stroke="{{cor1_escura}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Horário marcado</li>
+        </ul>
+      </div>
+      <div class="hero-foto">
+        <div class="f">
+          {{#foto_hero}}<img src="{{foto_hero}}" alt="Atendimento na {{nome}}">{{/foto_hero}}
+          {{^foto_hero}}<div class="arte" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.6c0 2.6 1.2 4.4 1.8 6.6.7 2.7 1 6.8 2.9 6.8 1.6 0 1.7-3 2.3-5 .3-1 .8-1.5 1.5-1.5s1.2.5 1.5 1.5c.6 2 .7 5 2.3 5 1.9 0 2.2-4.1 2.9-6.8.6-2.2 1.8-4 1.8-6.6C20.5 5 19 3 16.5 3c-2 0-2.8 1.2-4.5 1.2S9.5 3 7.5 3Z"/></svg></div>{{/foto_hero}}
+        </div>
+        <a class="flut" href="{{whats_link}}" target="_blank" rel="noopener">
+          <span class="i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></span>
+          <span><b>Agende pelo WhatsApp</b><small>Resposta rápida</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tratamentos" class="suave">
+    <div class="w">
+      <div class="sec-h">
+        <span class="eyebrow">Tratamentos</span>
+        <h2>Tudo o que seu sorriso precisa, em um só lugar</h2>
+        <p class="lead">Da prevenção à estética, com planejamento claro e acompanhamento em cada etapa.</p>
+      </div>
+      <div class="grade">
+        {{#servicos}}
+        <article class="cart">
+          <span class="ic" aria-hidden="true">{{#ic_dente}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3C5 3 3.5 5 3.5 7.6c0 2.6 1.2 4.4 1.8 6.6.7 2.7 1 6.8 2.9 6.8 1.6 0 1.7-3 2.3-5 .3-1 .8-1.5 1.5-1.5s1.2.5 1.5 1.5c.6 2 .7 5 2.3 5 1.9 0 2.2-4.1 2.9-6.8.6-2.2 1.8-4 1.8-6.6C20.5 5 19 3 16.5 3c-2 0-2.8 1.2-4.5 1.2S9.5 3 7.5 3Z"/></svg>{{/ic_dente}}{{#ic_escova}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 14 10M14 10l2.5-2.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L18 14M13 5v2M16 3v2M19 4v2"/></svg>{{/ic_escova}}{{#ic_brilho}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7ZM19 16c.3 1.6 1 2.4 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.2 2.3-1 2.6-2.6Z"/></svg>{{/ic_brilho}}{{#ic_alinhador}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3-2 15-2 18 0M3 15c3 2 15 2 18 0"/><rect x="5" y="9.5" width="3" height="5" rx="1"/><rect x="10.5" y="9.5" width="3" height="5" rx="1"/><rect x="16" y="9.5" width="3" height="5" rx="1"/></svg>{{/ic_alinhador}}{{#ic_implante}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10c1.5 0 2 1 2 2.5S18 9 16.5 9h-9C6 9 5 7 5 5.5S5.5 3 7 3ZM9 9v2h6V9M9.5 13h5M10 15.5h4M10.5 18h3M12 18v3"/></svg>{{/ic_implante}}{{#ic_sorriso}}<svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_escura}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 13.5c1.2 2 2.7 3 4.5 3s3.3-1 4.5-3M9 9.5h.01M15 9.5h.01"/></svg>{{/ic_sorriso}}</span>
+          <h3>{{nome}}</h3>
+          {{#desc}}<p>{{desc}}</p>{{/desc}}
+        </article>
+        {{/servicos}}
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <div class="w">
+      <div class="f">
+        {{#foto_sobre}}<img src="{{foto_sobre}}" alt="Consultório da {{nome}}">{{/foto_sobre}}
+        {{^foto_sobre}}<div class="arte" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 13.5c1.2 2 2.7 3 4.5 3s3.3-1 4.5-3M9 9.5h.01M15 9.5h.01"/></svg></div>{{/foto_sobre}}
+      </div>
+      <div class="txt">
+        <span class="eyebrow">A clínica</span>
+        <h2>Um consultório pensado para você se sentir à vontade</h2>
+        <p class="lead">A {{nome}} nasceu para oferecer uma odontologia próxima, honesta e de qualidade em {{cidade}}.</p>
+        <p class="lead">Aqui você entende o seu tratamento antes de começar, sabe quanto vai investir e é atendido no horário marcado.</p>
+        {{#responsavel}}
+        <div class="resp">
+          <span class="sg" aria-hidden="true">{{sigla}}</span>
+          <span><b>{{responsavel}}</b>{{#registro}}<small>{{registro}}</small>{{/registro}}</span>
+        </div>
+        {{/responsavel}}
+        {{^responsavel}}
+        <div class="nums">
+          <div><b>Avaliação completa</b><span>antes de qualquer tratamento</span></div>
+          <div><b>Plano claro</b><span>etapas e valores explicados</span></div>
+          <div><b>Acompanhamento</b><span>do início ao fim</span></div>
+        </div>
+        {{/responsavel}}
+      </div>
+    </div>
+  </section>
+
+  <section class="suave">
+    <div class="w">
+      <div class="sec-h centro">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Marcar sua consulta é simples</h2>
+      </div>
+      <div class="passos">
+        <div class="passo"><span class="n">01</span><h3>Chame no WhatsApp</h3><p>Conte o que você precisa e escolha o melhor dia e horário.</p></div>
+        <div class="passo"><span class="n">02</span><h3>Faça sua avaliação</h3><p>Examinamos com calma e explicamos as opções de tratamento.</p></div>
+        <div class="passo"><span class="n">03</span><h3>Comece o tratamento</h3><p>Com tudo planejado, você sabe exatamente cada próximo passo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  {{#tem_galeria}}
+  <section>
+    <div class="w">
+      <div class="sec-h"><span class="eyebrow">Nosso espaço</span><h2>Conheça a clínica</h2></div>
+      <div class="galeria">{{#galeria}}<img src="{{src}}" alt="Foto da {{nome}}" loading="lazy">{{/galeria}}</div>
+    </div>
+  </section>
+  {{/tem_galeria}}
+
+  <section id="contato" class="contato">
+    <div class="w">
+      <div>
+        <span class="eyebrow">Contato</span>
+        <h2>Venha conhecer a {{nome}}</h2>
+        <ul class="infos">
+          {{#endereco}}<li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Endereço</b><span>{{endereco}}{{#cidade}} · {{cidade}}{{/cidade}}</span></span></li>{{/endereco}}
+          {{#horario}}<li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Horário</b><span>{{horario}}</span></span></li>{{/horario}}
+          {{#tem_whats}}<li><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></span><span><b>WhatsApp</b><a href="{{whats_link}}" target="_blank" rel="noopener">{{whats}}</a></span></li>{{/tem_whats}}
+          {{#insta_user}}<li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span><b>Instagram</b><a href="{{insta_link}}" target="_blank" rel="noopener">@{{insta_user}}</a></span></li>{{/insta_user}}
+        </ul>
+        <a class="btn btn-p" href="{{whats_link}}" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </div>
+      <div class="mapa">
+        {{#mapa}}<iframe src="{{mapa}}" title="Mapa: como chegar na {{nome}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>{{/mapa}}
+        {{^mapa}}<div class="arte" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="{{cor1_forte}}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="width:30%"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>{{/mapa}}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="w">
+      <div class="box">
+        <div>
+          <h2>Pronto para cuidar do seu sorriso?</h2>
+          <p>Agende sua avaliação agora. É rápido e você escolhe o melhor horário.</p>
+        </div>
+        <a class="btn" href="{{whats_link}}" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="w">
+    <span>© {{ano}} {{nome}}{{#cidade}} · {{cidade}}{{/cidade}}</span>
+    <span>{{#insta_user}}<a href="{{insta_link}}" target="_blank" rel="noopener">@{{insta_user}}</a>{{/insta_user}}</span>
+  </div>
+</footer>
+
+<a class="zap" href="{{whats_link}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+
+</body>
+</html>
