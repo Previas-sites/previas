@@ -40,11 +40,11 @@
 
   try {
     const cat = await (await fetch(base + 'catalogo.json', { cache: 'no-cache' })).json();
-    let tplId, dados, vendedor = '';
+    let tplId, dados;
     if (qs.get('p')) {
       const pv = await buscaPrevia(qs.get('p').trim().toLowerCase().replace(/[^a-z0-9-]/g, ''));
       if (!pv) { falha('Prévia não encontrada', 'Confira o link que você recebeu.'); return; }
-      tplId = pv.template; dados = pv.dados || {}; vendedor = pv.vendedor_whats || '';
+      tplId = pv.template; dados = pv.dados || {};
     } else if (qs.get('demo')) { tplId = qs.get('demo'); dados = {}; }
     else { falha('Prévia de site', 'Abra pelo link que você recebeu.'); return; }
     const meta = cat.templates.find((t) => t.id === tplId);
@@ -52,8 +52,6 @@
     const tpl = await (await fetch(`${base}templates/${tplId}/index.html`, { cache: 'no-cache' })).text();
     let html = Previa.render(tpl, dados, base, meta);
     html = html.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
-    const zap = Previa.whatsLink(vendedor, 'Olá! Vi a prévia do site e quero saber mais.');
-    if (zap) html = html.replace('</body>', `<a href="${Previa.esc(zap)}" target="_blank" rel="noopener" style="position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(17,17,20,.86);color:#fff;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(8px)">Prévia do seu novo site · <u>Quero este site</u></a></body>`);
     document.open(); document.write(html); document.close();
   } catch (e) {
     falha('Não consegui abrir a prévia', 'Tente de novo em instantes.');
