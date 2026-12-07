@@ -395,7 +395,6 @@ html { scrollbar-color: var(--azul) var(--gelo-2); }
 .m-ic.play { border: 0; width: 0; height: 0; padding: 0; border-left: 11px solid currentColor; border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; }
 .m-pausa + .depo-cta { margin-top: 28px; }
 @media (min-width: 981px) {
-  .movimento .hero-foto { border-radius: var(--r-foto); }
   .movimento main > .secao, .movimento .rodape { position: relative; z-index: 2; }
   .movimento .sobre { border-radius: var(--r-faixa) var(--r-faixa) 0 0; box-shadow: 0 -40px 80px -40px rgba(0, 0, 0, .55); }
 }

@@ -52,6 +52,9 @@ window.SITE_CONFIG = {
   imagens: {
     logo: '', // vazio: mostra um dente desenhado e o nome
     hero: 'assets/hero.jpg',
+    // Foto do topo usada quando não houver foto do cliente: o topo nunca fica sem foto.
+    // Foto: Unsplash (licença livre para uso comercial).
+    heroPadrao: 'assets/hero.jpg',
     sobre: 'assets/sobre.jpg',
     espaco: ['assets/espaco-1.jpg', 'assets/espaco-2.jpg', 'assets/espaco-3.jpg', 'assets/espaco-4.jpg', 'assets/espaco-5.jpg'],
     compartilhar: 'assets/compartilhar.jpg', // [IMAGEM DE COMPARTILHAMENTO], 1200 × 630

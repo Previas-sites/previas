@@ -16,6 +16,8 @@ Mudanças em relação à referência, por regra (CFO e sem fatos inventados):
 - Os avatares de "pacientes felizes" viraram o nome e o CRO do responsável.
 - O selo "Pain-Free 4.9/5" sobre a foto virou o cartão com nome, especialidade e CRO.
 - "Watch video" saiu: o topo tem uma só ação principal.
+- O topo sempre tem foto: sem foto do cliente, usa `assets/hero.jpg` (Unsplash, licença livre),
+  uma paciente sorrindo no consultório, como na referência.
 - Os rótulos pequenos acima dos títulos ("Our Expertise") saíram: o título fala sozinho.
 
 ## Cores
@@ -78,8 +80,8 @@ fica parado e visível. Com `prefers-reduced-motion` nada se mexe, o Lenis não 
 aparece direto. Versões desktop (a partir de 981 px) e celular separadas com `gsap.matchMedia()`,
 que desfaz e refaz os gatilhos ao redimensionar.
 
-Regras: anima só `transform` e `opacity` (a única exceção é o `stroke-dashoffset` do ícone de
-confirmação, 24 px). Nenhum estado inicial esconde CTA: abertura, cabeçalho e botões entram com
+Regras: anima só `transform` e `opacity`. Exceções pequenas: o raio da foto do topo enquanto ela
+encolhe (0 → 28 px) e o `stroke-dashoffset` do ícone de confirmação (24 px). Nenhum estado inicial esconde CTA: abertura, cabeçalho e botões entram com
 `opacity`, nunca com `visibility`, e a abertura não recebe clique. Elementos com `transition` no CSS
 ganham `.sem-trans` durante a entrada e o GSAP limpa o `transform` no fim.
 

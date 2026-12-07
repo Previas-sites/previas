@@ -178,7 +178,7 @@
   const hero = $('#inicio');
   const quemTxt = PRO ? [pro.especialidade, pro.cro].filter(mostra).join(' · ') : ['Responsável técnico', rt.cro].filter(mostra).join(' · ');
   hero.innerHTML = `
-    <div class="hero-foto">${foto(IM.hero, PRO ? `${pro.nome} no consultório` : `Consultório da ${C.nome}`, 'Foto do consultório, da equipe ou do profissional', 1600, 1100, { cedo: true })}</div>
+    <div class="hero-foto">${foto(IM.hero || IM.heroPadrao, !IM.hero ? 'Paciente sorrindo no consultório odontológico' : PRO ? `${pro.nome} no consultório` : `Consultório da ${C.nome}`, 'Foto do consultório, da equipe ou do profissional', 1600, 1100, { cedo: true })}</div>
     <div class="hero-in">
       <div class="hero-txt">
         <h1 class="h1" id="hero-t" data-entra>${titulo(T.heroTitulo, true)}</h1>
@@ -530,7 +530,7 @@
     /* topo fixo: a foto encolhe para um cartão arredondado e a seção Sobre sobe por cima */
     if (desk && heroImg && !$('#sobre').hidden) {
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true } })
-        .to('.hero-foto', { scale: 0.84, ease: 'none' }, 0)
+        .fromTo('.hero-foto', { borderRadius: 0 }, { scale: 0.84, borderRadius: 28, ease: 'none' }, 0)
         .to(heroImg, { yPercent: 7, ease: 'none' }, 0)
         .to('.hero-in', { y: -70, opacity: 0, ease: 'none' }, 0);
     }

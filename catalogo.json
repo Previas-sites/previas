@@ -21,7 +21,9 @@
       "nome": "Azul Confiança",
       "descricao": "Marinho e azul claro. Topo com foto e horário de hoje, tratamentos em destaque, animações no site.",
       "thumb": "templates/odonto-b/thumb.png",
-      "fotos": [],
+      "fotos": [
+        "templates/odonto-b/assets/hero.jpg"
+      ],
       "padrao": {
         "tipo": "clinica",
         "nome": "Clínica Sorriso Vivo",
