@@ -131,14 +131,22 @@ html { scrollbar-color: var(--azul) var(--gelo-2); }
 
 /* ---------- topo (hero) ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--marinho-900); color: #fff; padding: 168px 0 96px; min-height: min(100svh, 880px); display: flex; align-items: center; }
-.hero-foto { position: absolute; inset: 0 0 0 36%; z-index: -2; }
-.hero-foto > img, .hero-foto > .ph { width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; }
+.hero-foto { position: absolute; inset: 0 0 0 30%; z-index: -2; }
+.hero-foto > img, .hero-foto > .ph { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
 @media (min-width: 981px) { .hero-foto > .ph { padding-right: 46%; } }
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(var(--marinho-900-rgb), 1) 0%, rgba(var(--marinho-900-rgb), 1) 34%, rgba(var(--marinho-900-rgb), .78) 48%, rgba(var(--marinho-900-rgb), .12) 72%, rgba(var(--marinho-900-rgb), .3) 100%),
-    linear-gradient(180deg, rgba(var(--marinho-900-rgb), .55) 0%, rgba(var(--marinho-900-rgb), 0) 22%, rgba(var(--marinho-900-rgb), 0) 70%, rgba(10, 27, 51, .85) 100%);
+  background: linear-gradient(180deg, rgba(var(--marinho-900-rgb), .55) 0%, rgba(var(--marinho-900-rgb), 0) 22%, rgba(var(--marinho-900-rgb), 0) 72%, rgba(var(--marinho-900-rgb), .6) 100%);
+}
+/* degradê longo dentro da foto: começa em marinho puro e só some perto da borda direita,
+   então a foto nunca mostra um corte; como fica dentro da foto, encolhe junto com ela na rolagem */
+@media (min-width: 981px) {
+  /* cartão mais baixo: o rosto da foto fica livre acima dele */
+  .hero .vidro { align-self: flex-end; margin-bottom: -72px; }
+  .hero-foto::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(var(--marinho-900-rgb), 1) 0%, rgba(var(--marinho-900-rgb), 1) 10%, rgba(var(--marinho-900-rgb), .9) 24%, rgba(var(--marinho-900-rgb), .72) 38%, rgba(var(--marinho-900-rgb), .44) 52%, rgba(var(--marinho-900-rgb), .18) 68%, rgba(var(--marinho-900-rgb), .08) 84%, rgba(var(--marinho-900-rgb), .2) 100%);
+  }
 }
 .hero-in { width: min(100% - 2 * var(--margem), var(--cont)); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 48px; }
 .hero-txt { max-width: 620px; }
@@ -252,7 +260,10 @@ html { scrollbar-color: var(--azul) var(--gelo-2); }
 .grade-depo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .c-depo { margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px; border-radius: var(--r-cartao); background: var(--gelo); border: 1px solid var(--linha); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
 .c-depo:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
-.c-depo svg { width: 30px; height: 30px; }
+.estrelas { display: flex; gap: 3px; }
+.estrelas svg { width: 18px; height: 18px; }
+.c-depo .quem { display: flex; flex-direction: column; gap: 2px; }
+.c-depo .quem small { font-size: .82rem; font-weight: 500; color: var(--texto-2); }
 .c-depo blockquote { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--texto); flex: 1; }
 .c-depo figcaption { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: .95rem; }
 .c-depo .ini { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-suave); color: var(--azul-forte); font-weight: 700; font-size: .95rem; }
@@ -379,10 +390,7 @@ html { scrollbar-color: var(--azul) var(--gelo-2); }
 .movimento .galeria img { transition: none; }
 .movimento .galeria figure { transition: transform .8s var(--ease); }
 .movimento .galeria figure:hover { transform: scale(1.015); }
-.trat-prog { display: none; height: 3px; margin-top: 32px; max-width: 260px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
-.trat-prog i { display: block; height: 100%; background: var(--azul-claro); transform: scaleX(0); transform-origin: left center; }
-.trat.fixa .trat-prog { display: block; }
-.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 12px; height: 12px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 18px; height: 18px; border-radius: 50%; background: transparent; border: 1.5px solid #fff; mix-blend-mode: difference; pointer-events: none; }
 
 /* depoimentos em faixa contínua (desktop) */
 .grade-depo.marquee { display: block; overflow: hidden; margin-inline: calc(50% - 50vw); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

@@ -104,7 +104,8 @@
   const APELIDO = { escova: 'limpeza', brilho: 'clareamento', alinhador: 'ortodontia', sorriso: 'clareamento', crianca: 'infantil' };
   const ic = (n, cor, w = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${D[APELIDO[n] || n] || D.dente}</svg>`;
   const ZAP = (cor) => `<svg viewBox="0 0 24 24" fill="${cor}" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>`;
-  const QUOTE = (cor) => `<svg viewBox="0 0 32 32" fill="${cor}" aria-hidden="true" focusable="false"><path d="M13 7C7.5 8.6 4 13 4 18.6V25h9v-9H8.3c.4-3.3 2.4-5.6 5.4-6.6L13 7Zm15 0c-5.5 1.6-9 6-9 11.6V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.4-6.6L28 7Z"/></svg>`;
+  const ESTRELA = (cor) => `<svg viewBox="0 0 20 20" fill="${cor}" aria-hidden="true" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6Z"/></svg>`;
+  const ESTRELAS = (n) => { const k = Math.max(1, Math.min(5, Math.round(+n || 5))); return `<div class="estrelas" role="img" aria-label="${k} de 5 estrelas">${Array.from({ length: 5 }, (_, i) => ESTRELA(i < k ? '#b26a00' : '#d5dbe4')).join('')}</div>`; };
   const seta = (fundo) => `<span class="seta" aria-hidden="true">${ic('seta', fundo, 2)}</span>`;
 
   /* ---------- links ---------- */
@@ -156,6 +157,10 @@
     return out.map((g) => ({ ...g, rot: g.dias.length > 2 ? `${NOMES[g.dias[0]]} a ${NOMES[g.dias[g.dias.length - 1]].toLowerCase()}` : g.dias.map((d) => NOMES[d]).join(' e '), hoje: g.dias.includes(DIAS[agora.d]) }));
   })();
   const horarioLivre = t(C.horarioTexto || '');
+  // {horario} por extenso para os textos: "segunda a sexta, das 8h às 18h; sábado, das 8h às 12h"
+  vars.horario = temHorario
+    ? grupos.filter((g) => g.v !== 'Fechado').map((g) => `${g.dias.length > 2 ? `${NOMES_L[g.dias[0]]} a ${NOMES_L[g.dias[g.dias.length - 1]]}` : g.dias.map((d) => NOMES_L[d]).join(' e ')}, das ${g.v}`).join('; ')
+    : horarioLivre.replace(/^\w/, (c) => c.toLowerCase());
 
   /* ---------- seções ---------- */
   const S = C.secoes || {};
@@ -231,7 +236,7 @@
         <span class="seta" aria-hidden="true"><span class="s-esc">${ic('seta', P['marinho-900'], 2)}</span><span class="s-cla">${ic('seta', '#ffffff', 2)}</span></span>
       </a>`).join('');
     trat.innerHTML = `<div class="cont trat-in">
-      <div class="trat-txt"><h2 class="h2" id="trat-t" data-rev>${titulo(T.tratamentosTitulo)}</h2><p class="lead" data-rev>${esc(t(T.tratamentosTexto))}</p><div class="trat-prog" aria-hidden="true"><i></i></div></div>
+      <div class="trat-txt"><h2 class="h2" id="trat-t" data-rev>${titulo(T.tratamentosTitulo)}</h2><p class="lead" data-rev>${esc(t(T.tratamentosTexto))}</p></div>
       <div class="grade-trat">${cards}</div>
       <div class="trat-cta" data-rev>${agendar()}</div>
     </div>`;
@@ -255,9 +260,9 @@
   else {
     dep.innerHTML = `<div class="cont">
       <div class="cab"><h2 class="h2" id="depo-t" data-rev>${titulo(T.depoimentosTitulo)}</h2><p class="lead" data-rev>${esc(t(T.depoimentosTexto))}</p></div>
-      <div class="grade-depo">${DEP.slice(0, 3).map((d) => `
-        <figure class="c-depo" data-rev>${QUOTE(P['azul-claro'])}<blockquote>${esc(t(d.texto))}</blockquote>
-          <figcaption><span class="ini" aria-hidden="true">${esc((String(t(d.nome)).replace(/[^\p{L}]/gu, '')[0] || '·').toUpperCase())}</span>${esc(t(d.nome))}</figcaption></figure>`).join('')}</div>
+      <div class="grade-depo">${DEP.slice(0, 6).map((d) => `
+        <figure class="c-depo" data-rev>${ESTRELAS(d.nota)}<blockquote>${esc(t(d.texto))}</blockquote>
+          <figcaption><span class="ini" aria-hidden="true">${esc((String(t(d.nome)).replace(/[^\p{L}]/gu, '')[0] || '·').toUpperCase())}</span><span class="quem">${esc(t(d.nome))}${tem(d.info) ? `<small>${esc(t(d.info))}</small>` : ''}</span></figcaption></figure>`).join('')}</div>
       <div class="depo-cta" data-rev>${agendar()}</div>
     </div>`;
   }
@@ -272,7 +277,7 @@
     faq.innerHTML = `<div class="cont faq-in">
       <div class="faq-txt"><h2 class="h2" id="faq-t" data-rev>${titulo(T.faqTitulo)}</h2><p class="lead" data-rev>${esc(t(T.faqTexto))}</p>
         ${temZap ? `<a class="link-zap" href="${esc(zapLink())}"${alvo} data-rev>Falar no WhatsApp ${ic('seta', P.azul, 2)}</a>` : ''}</div>
-      <div class="acordeao">${FAQ.slice(0, 6).map((f, i) => `
+      <div class="acordeao">${FAQ.slice(0, 8).map((f, i) => `
         <div class="ac-it${i === 0 ? ' aberto' : ''}" data-rev>
           <h3><button class="ac-bt" type="button" id="ac-b${i}" aria-expanded="${i === 0}" aria-controls="ac-p${i}"><span>${esc(t(f.pergunta))}</span><span class="mais" aria-hidden="true">${ic('mais', P.azul, 2)}</span></button></h3>
           <div class="ac-pn" id="ac-p${i}" role="region" aria-labelledby="ac-b${i}"${i === 0 ? '' : ' inert'}><div><p>${esc(t(f.resposta))}</p></div></div>
@@ -429,7 +434,7 @@
     $$('input[placeholder]').forEach((i) => i.removeAttribute('placeholder')); // o print não entende o :focus do rótulo flutuante
     $$('img[data-ph]').forEach((im) => {
       if (im.closest('.marca')) return;
-      const vira = () => { if (!im.isConnected || !im.naturalWidth) return; const d = document.createElement('div'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', im.alt); d.style.cssText = `width:100%;height:100%;background:url("${im.currentSrc || im.src}") ${im.closest('.hero-foto') ? '88% 30%' : 'center'}/cover no-repeat`; im.replaceWith(d); };
+      const vira = () => { if (!im.isConnected || !im.naturalWidth) return; const d = document.createElement('div'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', im.alt); d.style.cssText = `width:100%;height:100%;background:url("${im.currentSrc || im.src}") ${im.closest('.hero-foto') ? '100% 30%' : 'center'}/cover no-repeat`; im.replaceWith(d); };
       if (im.complete) vira(); else im.addEventListener('load', vira, { once: true });
     });
   }
@@ -530,9 +535,8 @@
     /* topo fixo: a foto encolhe para um cartão arredondado e a seção Sobre sobe por cima */
     if (desk && heroImg && !$('#sobre').hidden) {
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true } })
-        .fromTo('.hero-foto', { borderRadius: 0 }, { scale: 0.84, borderRadius: 28, ease: 'none' }, 0)
-        .to(heroImg, { yPercent: 7, ease: 'none' }, 0)
-        .to('.hero-in', { y: -70, opacity: 0, ease: 'none' }, 0);
+        .fromTo('.hero-foto', { borderRadius: 0 }, { scale: 0.93, borderRadius: 24, ease: 'none' }, 0)
+        .to('.hero-in', { y: -32, opacity: 0, ease: 'none' }, 0);
     }
 
     /* reveal padrão dos títulos e textos de cada seção */
@@ -554,21 +558,10 @@
       if (desk) gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: sobreFoto, start: 'top bottom', end: 'bottom top', scrub: true } });
     }
 
-    /* tratamentos: cartões em sequência; no desktop a seção fixa e o destaque passa de um a um */
+    /* tratamentos: cartões entram em sequência, direto, sem fixar a seção */
     const cards = $$('.c-trat');
     if (cards.length) {
       entra(cards, { y: 48, scale: 0.94, opacity: 0, duration: 0.9, ease, stagger: 0.08 }, { trigger: '.grade-trat', start: 'top 82%', once: true });
-      const fixa = (C.movimento || {}).tratamentosFixos !== false;
-      if (desk && fixa && cards.length > 2) {
-        const sec = $('#tratamentos'); const n = cards.length; let atual = cards.findIndex((c) => c.classList.contains('real'));
-        const marca = (i) => { if (i === atual) return; if (cards[atual]) cards[atual].classList.remove('real'); cards[i].classList.add('real'); atual = i; };
-        sec.classList.add('fixa');
-        gsap.fromTo('.trat-prog i', { scaleX: 1 / n }, {
-          scaleX: 1, ease: 'none',
-          scrollTrigger: { trigger: sec, start: () => (sec.offsetHeight < window.innerHeight ? 'center center' : 'top top'), end: () => `+=${n * 32}%`, pin: true, scrub: true, onUpdate: (s) => marca(Math.min(n - 1, Math.floor(s.progress * n))) }
-        });
-        limpa.push(() => { sec.classList.remove('fixa'); marca(0); });
-      }
       entra($('.trat-cta'), { y: 24, opacity: 0, duration: 0.8, ease }, { trigger: '.grade-trat', start: 'top 70%', once: true });
     }
 
@@ -612,7 +605,7 @@
     entra($('.faixa'), { y: 40, opacity: 0, duration: 1, ease }, { trigger: '.faixa', start: 'top 82%', once: true });
     entra($('.mapa'), { y: 32, opacity: 0, duration: 0.9, ease }, { trigger: '.mapa', start: 'top 90%', once: true });
 
-    /* só com mouse: cursor discreto e botões magnéticos */
+    /* só com mouse: cursor em anel transparente e botões magnéticos */
     if (fino) {
       const cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
       gsap.set(cur, { xPercent: -50, yPercent: -50, opacity: 0 });
@@ -620,7 +613,7 @@
       let visto = false; let grande = false;
       const ALVO = 'a, button, .c-trat, .galeria figure, .sobre-foto, .hero-foto';
       const move = (e) => { qx(e.clientX); qy(e.clientY); if (!visto) { visto = true; gsap.set(cur, { x: e.clientX, y: e.clientY }); gsap.to(cur, { opacity: 1, duration: 0.3 }); } };
-      const sobre = (e) => { const g = !!(e.target.closest && e.target.closest(ALVO)) && !e.target.closest('input, select, textarea'); if (g !== grande) { grande = g; gsap.to(cur, { scale: g ? 4 : 1, duration: 0.45, ease }); } };
+      const sobre = (e) => { const g = !!(e.target.closest && e.target.closest(ALVO)) && !e.target.closest('input, select, textarea'); if (g !== grande) { grande = g; gsap.to(cur, { width: g ? 56 : 18, height: g ? 56 : 18, duration: 0.45, ease }); } };
       const some = () => { visto = false; gsap.to(cur, { opacity: 0, duration: 0.3 }); };
       window.addEventListener('mousemove', move, { passive: true }); document.addEventListener('mouseover', sobre); document.documentElement.addEventListener('mouseleave', some);
       limpa.push(() => { window.removeEventListener('mousemove', move); document.removeEventListener('mouseover', sobre); document.documentElement.removeEventListener('mouseleave', some); cur.remove(); });

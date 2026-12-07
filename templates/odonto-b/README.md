@@ -31,13 +31,12 @@ Tudo o que muda de um cliente para outro fica no `config.js`.
 
 ## Regras do CFO (não apague)
 - Nada de preço, promessa de resultado, "antes e depois" ou superlativo ("o melhor", "o único").
-- Depoimentos só com autorização **por escrito** de cada paciente. Sem isso: `secoes.depoimentos: false`.
+- Os depoimentos que vêm no `config.js` são **exemplos fictícios**, só para a prévia. Antes de publicar, troque por depoimentos reais com autorização **por escrito** de cada paciente. Sem isso: `secoes.depoimentos: false`.
 - Nome e CRO do responsável técnico aparecem no rodapé.
 - Tudo marcado `[CONFIRMAR COM O CLIENTE]` precisa ser conferido antes de publicar.
 
 ## Animações
 GSAP, ScrollTrigger e Lenis vêm por CDN. Quem pede movimento reduzido no sistema vê o site parado.
-Para tirar a seção fixa de Tratamentos no desktop: `movimento.tratamentosFixos: false`.
 A lista completa, com durações e easings, está no `DESIGN.md`.
 
 ## Publicar

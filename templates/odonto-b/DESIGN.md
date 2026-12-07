@@ -97,8 +97,8 @@ ganham `.sem-trans` durante a entrada e o GSAP limpa o `transform` no fim.
 - **Abertura** (só na primeira visita da sessão): fundo marinho-950 com o dente e o nome; ícone
   0.5 s, nome sobe da máscara 0.6 s, cortina sobe 0.6 s a partir de 0.6 s. Total 1.2 s.
 - **Barra de progresso**: 3 px no topo, `--azul-claro`, `scaleX` preso à rolagem (scrub 0.3).
-- **Cursor** (só mouse): círculo de 12 px com `mix-blend-mode: difference`; cresce 4× sobre links,
-  botões, cartões e fotos (0.45 s). O cursor do sistema continua.
+- **Cursor** (só mouse): anel transparente de 18 px, borda branca de 1.5 px com `mix-blend-mode: difference`;
+  abre para 56 px sobre links, botões, cartões e fotos (0.45 s). Nunca bolinha cheia. O cursor do sistema continua.
 - **Botões**: preenchimento que desliza da esquerda (0.55 s, `--azul-forte` no principal, branco
   12% no contorno) e seta que anda 4 px. Magnético nos botões principais e no WhatsApp (só mouse):
   até 10 px, `quickTo` 0.6 s.
@@ -108,11 +108,11 @@ ganham `.sem-trans` durante a entrada e o GSAP limpa o `transform` no fim.
 ### Por seção
 | Seção | Desktop | Celular |
 |---|---|---|
-| Topo | Título linha a linha (máscara, `yPercent` 112 → 0, 1.1 s, intervalo 0.1); texto e botões sobem 24 px (0.9 s, intervalo 0.08); cartão translúcido vem 32 px da direita; foto com zoom lento 1.2 → 1.08 (2.6 s). Ao rolar, o topo fica fixo: a foto vira cartão (escala 0.84, raio 28 px), desce 7% em parallax e o texto sobe 70 px e some, enquanto a seção Sobre sobe por cima com cantos de 32 px | Mesma entrada, sem fixar e sem parallax |
+| Topo | Título linha a linha (máscara, `yPercent` 112 → 0, 1.1 s, intervalo 0.1); texto e botões sobem 24 px (0.9 s, intervalo 0.08); cartão translúcido vem 32 px da direita; foto com zoom lento 1.2 → 1.08 (2.6 s). Ao rolar, o topo fica fixo: a foto (com o degradê dentro dela) encolhe pouco para um cartão (escala 0.93, raio 24 px), sem parallax extra para não sair do quadro, e o texto sobe 32 px e some, enquanto a seção Sobre sobe por cima com cantos de 32 px | Mesma entrada, sem fixar e sem parallax |
 | Sobre | Texto acende palavra por palavra (opacidade 0.2 → 1, scrub); foto revelada por um véu que recolhe (1.2 s, `expo.inOut`), zoom 1.34 → 1.16 e parallax ±6%; cartão do responsável entra depois (0.6 s) | Mesmo, sem parallax |
-| Tratamentos | Cartões entram com escala 0.94 e 48 px (0.9 s, intervalo 0.08). Seção fixa por 32% da tela por cartão: o destaque passa de um em um, com barra de progresso. Desligue com `movimento.tratamentosFixos: false` no config | Lista normal com a mesma entrada |
+| Tratamentos | Cartões entram com escala 0.94 e 48 px (0.9 s, intervalo 0.08). Direto, sem fixar a seção: o primeiro cartão já vem destacado e os outros acendem no hover e no foco | Lista normal com a mesma entrada |
 | O espaço | Fotos ampliam de 0.9 ao entrar (1.1 s); parallax com velocidades diferentes (5% a 13%) | Só a ampliação |
-| Depoimentos | Faixa contínua (38 px/s) que desacelera e pausa no hover e no foco; botão Pausar/Continuar (WCAG 2.2.2) | Carrossel de arrastar (scroll-snap) |
+| Depoimentos | Cartões com 5 estrelas (`#b26a00`, 3.9:1 no `--gelo`), texto, nome e tratamento. Faixa contínua (38 px/s) que desacelera e pausa no hover e no foco; botão Pausar/Continuar (WCAG 2.2.2) | Carrossel de arrastar (scroll-snap) |
 | Perguntas | Acordeão: altura com `grid-template-rows` 0.5 s, ícone de mais gira 45° | Igual |
 | Contato | Faixa sobe 40 px; rótulos flutuantes nos campos (0.35 s); botão de envio magnético; confirmação: o botão vira "Mensagem pronta no WhatsApp" com um visto desenhado (0.45 s) por 5 s | Igual, sem magnético |
 

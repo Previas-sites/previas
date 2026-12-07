@@ -20,7 +20,7 @@
       "formato": "site",
       "nome": "Azul Confiança",
       "descricao": "Marinho e azul claro. Topo com foto e horário de hoje, tratamentos em destaque, animações no site.",
-      "thumb": "templates/odonto-b/thumb.png?v=3",
+      "thumb": "templates/odonto-b/thumb.png?v=4",
       "fotos": [
         "templates/odonto-b/assets/hero.jpg?v=3"
       ],
@@ -31,7 +31,7 @@
         "cidade": "Campinas",
         "whats": "",
         "insta": "",
-        "endereco": "",
+        "endereco": "Rua das Flores, 120 - Centro",
         "horario": "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
         "responsavel": "",
         "registro": "",
@@ -47,6 +47,7 @@
           "sobre": true,
           "tratamentos": true,
           "espaco": true,
+          "depoimentos": true,
           "faq": true
         },
         "servicos": [

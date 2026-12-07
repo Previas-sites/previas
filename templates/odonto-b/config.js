@@ -115,7 +115,7 @@ window.SITE_CONFIG = {
     },
     espacoTexto: 'Ambiente tranquilo, limpo e preparado para receber você e sua família.',
     depoimentosTitulo: 'Quem já passou por *aqui*',
-    depoimentosTexto: 'Relatos de pacientes, publicados com autorização.',
+    depoimentosTexto: 'O que os pacientes contam sobre o atendimento.',
     faqTitulo: 'Perguntas *frequentes*',
     faqTexto: { clinica: 'Ainda com dúvida? Fale pelo WhatsApp e respondemos com calma.', profissional: 'Ainda com dúvida? Fale comigo pelo WhatsApp.' },
     contatoTitulo: 'Agende sua *avaliação*',
@@ -134,30 +134,34 @@ window.SITE_CONFIG = {
     { icone: 'infantil', nome: 'Odontopediatria', texto: 'Atendimento para crianças com paciência e cuidado. [CONFIRMAR COM O CLIENTE]' }
   ],
 
-  // ATENÇÃO: só publique depoimentos com autorização POR ESCRITO de cada paciente
-  // (regra do CFO). Sem autorização, deixe secoes.depoimentos: false.
+  // EXEMPLOS FICTÍCIOS: servem só para a prévia mostrar como a seção fica.
+  // Antes de publicar, troque por depoimentos reais com autorização POR ESCRITO
+  // de cada paciente (regra do CFO). Sem autorização, deixe secoes.depoimentos: false.
+  // nota: estrelas de 1 a 5. info: opcional, aparece embaixo do nome.
   depoimentos: [
-    { texto: '[DEPOIMENTO]', nome: '[NOME]' },
-    { texto: '[DEPOIMENTO]', nome: '[NOME]' },
-    { texto: '[DEPOIMENTO]', nome: '[NOME]' }
+    { texto: 'Cheguei com medo de dentista e saí tranquila. Explicaram cada etapa antes de começar e respeitaram o meu tempo.', nome: 'Mariana S.', info: 'Avaliação', nota: 5 },
+    { texto: 'Ambiente limpo e atendimento no horário marcado. Gostei de entender o plano do tratamento antes de decidir.', nome: 'Ricardo A.', info: 'Limpeza', nota: 5 },
+    { texto: 'Levei meu filho de 6 anos pela primeira vez. Tiveram paciência com ele do começo ao fim.', nome: 'Fernanda L.', info: 'Odontopediatria', nota: 5 },
+    { texto: 'Fiz a avaliação para o aparelho e tiraram todas as minhas dúvidas, sem pressa e sem pressão para fechar nada.', nome: 'Carlos M.', info: 'Ortodontia', nota: 5 },
+    { texto: 'Marcar pelo WhatsApp foi simples. No consultório, tudo explicado com calma, inclusive os cuidados em casa.', nome: 'Juliana P.', info: 'Clareamento', nota: 5 },
+    { texto: 'Me senti ouvido desde a primeira conversa. No retorno, a mesma atenção da primeira consulta.', nome: 'Paulo R.', info: 'Limpeza', nota: 5 }
   ],
 
+  // Mínimo de 4 perguntas, com respostas concretas. {endereco}, {cidade} e {horario} são preenchidos sozinhos.
+  // Na prévia, pergunta com dado faltando ou com [PLACEHOLDER] não aparece.
   faq: [
-    { pergunta: 'Como funciona a primeira consulta?', resposta: { clinica: 'Conversamos sobre o que você sente, fazemos a avaliação e explicamos as opções antes de qualquer tratamento. [CONFIRMAR COM O CLIENTE]', profissional: 'Converso com você sobre o que sente, faço a avaliação e explico as opções antes de qualquer tratamento. [CONFIRMAR COM O CLIENTE]' } },
+    { pergunta: { clinica: 'Como agendo uma consulta?', profissional: 'Como agendo uma consulta?' }, resposta: { clinica: 'Pelo WhatsApp: toque em “Agendar avaliação” ou preencha o formulário no fim da página. A mensagem já sai pronta e respondemos com os horários livres.', profissional: 'Pelo WhatsApp: toque em “Agendar avaliação” ou preencha o formulário no fim da página. A mensagem já sai pronta e eu respondo com os horários livres.' } },
+    { pergunta: { clinica: 'Onde fica a clínica?', profissional: 'Onde fica o consultório?' }, resposta: 'Na {endereco}, em {cidade}. O mapa no fim da página mostra a localização.' },
+    { pergunta: 'Qual é o horário de atendimento?', resposta: { clinica: 'Atendemos de {horario}. Fora desse horário, mande sua mensagem pelo WhatsApp e ela é respondida no próximo atendimento.', profissional: 'Atendo de {horario}. Fora desse horário, mande sua mensagem pelo WhatsApp e eu respondo no próximo atendimento.' } },
+    { pergunta: 'Como funciona a primeira consulta?', resposta: { clinica: 'Conversamos sobre o que você sente, fazemos o exame clínico e explicamos as opções de tratamento antes de começar qualquer procedimento. [CONFIRMAR COM O CLIENTE]', profissional: 'Converso com você sobre o que sente, faço o exame clínico e explico as opções de tratamento antes de começar qualquer procedimento. [CONFIRMAR COM O CLIENTE]' } },
+    { pergunta: { clinica: 'Vocês atendem crianças?', profissional: 'Você atende crianças?' }, resposta: 'Sim. A primeira visita é indicada quando nascem os primeiros dentes, e o atendimento é adaptado para cada idade. [CONFIRMAR COM O CLIENTE]' },
+    { pergunta: { clinica: 'Vocês atendem urgências?', profissional: 'Você atende urgências?' }, resposta: { clinica: 'Em caso de dor, fale pelo WhatsApp e informamos o primeiro horário disponível no mesmo dia, quando houver. [CONFIRMAR COM O CLIENTE]', profissional: 'Em caso de dor, fale comigo pelo WhatsApp e informo o primeiro horário disponível no mesmo dia, quando houver. [CONFIRMAR COM O CLIENTE]' } },
     { pergunta: 'Quais são as formas de pagamento?', resposta: '[FORMAS DE PAGAMENTO]. [CONFIRMAR COM O CLIENTE]' },
-    { pergunta: { clinica: 'Vocês atendem crianças?', profissional: 'Você atende crianças?' }, resposta: 'Sim, com atendimento adaptado para cada idade. [CONFIRMAR COM O CLIENTE]' },
-    { pergunta: { clinica: 'Vocês atendem urgências?', profissional: 'Você atende urgências?' }, resposta: { clinica: 'Fale pelo WhatsApp e informamos o primeiro horário disponível. [CONFIRMAR COM O CLIENTE]', profissional: 'Fale comigo pelo WhatsApp e informo o primeiro horário disponível. [CONFIRMAR COM O CLIENTE]' } },
-    { pergunta: 'Onde fica e como chego?', resposta: 'O endereço é {endereco}. [CONFIRMAR COM O CLIENTE]' }
+    { pergunta: { clinica: 'Vocês aceitam convênio?', profissional: 'Você aceita convênio?' }, resposta: '[CONVÊNIOS ACEITOS]. [CONFIRMAR COM O CLIENTE]' }
   ],
 
   // Endereço público do site (para o Open Graph e o JSON-LD). Ex.: https://www.clinica.com.br/
   url: '',
-
-  // Animações (detalhes no DESIGN.md). Quem pede movimento reduzido no sistema vê tudo parado.
-  movimento: {
-    // true: no desktop a seção Tratamentos fica fixa e o destaque passa de um cartão a outro.
-    tratamentosFixos: true
-  },
 
   // true: esconde as marcas [CONFIRMAR COM O CLIENTE] dos textos (usado na prévia).
   esconderMarcas: false

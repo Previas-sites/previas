@@ -160,7 +160,7 @@
       horarioTexto: hz ? '' : String(d.horario || '').trim(),
       ...(hexOk(d.cores && d.cores.primaria) ? { cores: { primaria: d.cores.primaria } } : {}),
       imagens: { logo: url(d.logo) || (d.logo ? foto(d.logo) : ''), hero: foto(fotos.hero), sobre: foto(fotos.sobre), espaco: galeria, compartilhar: foto(fotos.hero) },
-      secoes: { sobre: sec.sobre !== false, tratamentos: sec.tratamentos !== false, espaco: sec.espaco !== false && galeria.length > 0, depoimentos: false, faq: sec.faq !== false, contato: true },
+      secoes: { sobre: sec.sobre !== false, tratamentos: sec.tratamentos !== false, espaco: sec.espaco !== false && galeria.length > 0, depoimentos: sec.depoimentos !== false, faq: sec.faq !== false, contato: true },
       tratamentos: (d.servicos || []).filter((s) => s && String(s.nome || '').trim()).slice(0, 9).map((s) => ({ icone: s.ic || 'dente', nome: String(s.nome).trim(), texto: String(s.desc || '').trim() })),
       esconderMarcas: opc.marcas !== true
     };
