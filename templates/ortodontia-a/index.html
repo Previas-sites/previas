@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clínica de ortodontia</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#0e2547">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" data-marca></a>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul data-menu></ul>
+        <a class="btn btn-pri menu-cta" data-agendar href="#contato"></a>
+      </nav>
+      <a class="btn btn-pri topo-cta" data-agendar href="#contato"></a>
+      <button class="menu-bt" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-t"></section>
+    <section class="sobre secao" id="sobre" aria-labelledby="sobre-t"></section>
+    <section class="trat secao" id="tratamentos" aria-labelledby="trat-t"></section>
+    <section class="espaco secao" id="espaco" aria-labelledby="espaco-t"></section>
+    <section class="depo secao" id="depoimentos" aria-labelledby="depo-t"></section>
+    <section class="faq secao" id="perguntas" aria-labelledby="faq-t"></section>
+    <section class="contato secao" id="contato" aria-labelledby="contato-t"></section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <a class="zap" data-zap href="#contato" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"></a>
+
+  <script id="site-config" src="config.js"></script>
+  <script data-anim src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script data-anim src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script data-anim src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script id="site-script" src="script.js" defer></script>
+</body>
+</html>

@@ -5,6 +5,14 @@
       "nome": "Odontologia"
     },
     {
+      "id": "ortodontia",
+      "nome": "Ortodontia"
+    },
+    {
+      "id": "ortopedia",
+      "nome": "Ortopedia"
+    },
+    {
       "id": "estetica",
       "nome": "Clínica de estética"
     },
@@ -158,6 +166,169 @@
         "insta"
       ],
       "editavel": true
+    },
+    {
+      "id": "ortodontia-a",
+      "nicho": "ortodontia",
+      "formato": "site",
+      "nome": "Azul Confiança · Ortodontia",
+      "descricao": "Marinho e azul claro para clínica de ortodontia ou ortodontista: aparelhos e alinhadores em destaque, textos editáveis com um clique.",
+      "thumb": "templates/ortodontia-a/thumb.png?v=1",
+      "fotos": [
+        "templates/ortodontia-a/assets/hero.jpg?v=1"
+      ],
+      "padrao": {
+        "tipo": "clinica",
+        "nome": "Clínica Alinhar",
+        "especialidade": "Ortodontista",
+        "cidade": "Campinas",
+        "whats": "",
+        "insta": "",
+        "endereco": "Rua das Flores, 120 - Centro",
+        "horario": "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+        "responsavel": "",
+        "registro": "",
+        "cores": {
+          "primaria": "#1f5aa6"
+        },
+        "fotos": {
+          "hero": "",
+          "sobre": "",
+          "galeria": []
+        },
+        "secoes": {
+          "sobre": true,
+          "tratamentos": true,
+          "espaco": true,
+          "depoimentos": true,
+          "faq": true
+        },
+        "servicos": [
+          {
+            "nome": "Avaliação ortodôntica",
+            "desc": "Exame, conversa e explicação das opções para o seu caso.",
+            "ic": "avaliacao"
+          },
+          {
+            "nome": "Aparelho fixo",
+            "desc": "Metálico ou estético, com manutenções acompanhadas.",
+            "ic": "ortodontia"
+          },
+          {
+            "nome": "Alinhadores transparentes",
+            "desc": "Placas removíveis trocadas por etapas, quando indicadas.",
+            "ic": "alinhador"
+          },
+          {
+            "nome": "Ortodontia infantil",
+            "desc": "Acompanhamento do crescimento e da troca dos dentes.",
+            "ic": "infantil"
+          },
+          {
+            "nome": "Contenção",
+            "desc": "Ajuda a manter os dentes na posição depois do aparelho.",
+            "ic": "contencao"
+          },
+          {
+            "nome": "Manutenção",
+            "desc": "Consultas periódicas para ajustar e acompanhar o tratamento.",
+            "ic": "relogio"
+          }
+        ],
+        "face": ""
+      },
+      "editavel": true,
+      "prof": {
+        "quem": "O ortodontista",
+        "esp": "Especialidade",
+        "espEx": "Ex.: Ortodontista",
+        "reg": "Registro (CRO)",
+        "regEx": "Ex.: CRO-SP 12345",
+        "resp": "Ex.: Dra. Ana Souza",
+        "conselho": "CFO"
+      }
+    },
+    {
+      "id": "ortopedia-a",
+      "nicho": "ortopedia",
+      "formato": "site",
+      "nome": "Azul Confiança · Ortopedia",
+      "descricao": "Marinho e azul claro para clínica ou centro de ortopedia: joelho, coluna, ombro e esporte em destaque, textos editáveis com um clique.",
+      "thumb": "templates/ortopedia-a/thumb.png?v=1",
+      "fotos": [
+        "templates/ortopedia-a/assets/hero.jpg?v=1"
+      ],
+      "padrao": {
+        "tipo": "clinica",
+        "nome": "Centro Ortopédico Movimento",
+        "especialidade": "Ortopedista",
+        "cidade": "Campinas",
+        "whats": "",
+        "insta": "",
+        "endereco": "Rua das Flores, 120 - Centro",
+        "horario": "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+        "responsavel": "",
+        "registro": "",
+        "cores": {
+          "primaria": "#1f5aa6"
+        },
+        "fotos": {
+          "hero": "",
+          "sobre": "",
+          "galeria": []
+        },
+        "secoes": {
+          "sobre": true,
+          "tratamentos": true,
+          "espaco": true,
+          "depoimentos": true,
+          "faq": true
+        },
+        "servicos": [
+          {
+            "nome": "Consulta ortopédica",
+            "desc": "Conversa, exame físico e explicação do diagnóstico.",
+            "ic": "avaliacao"
+          },
+          {
+            "nome": "Joelho e quadril",
+            "desc": "Dores, desgaste e lesões das articulações.",
+            "ic": "joelho"
+          },
+          {
+            "nome": "Coluna",
+            "desc": "Dor lombar, cervical e problemas de postura.",
+            "ic": "coluna"
+          },
+          {
+            "nome": "Ombro, cotovelo e mão",
+            "desc": "Tendinites, lesões e dores por esforço repetitivo.",
+            "ic": "osso"
+          },
+          {
+            "nome": "Lesões do esporte",
+            "desc": "Entorses, distensões e retorno seguro à atividade.",
+            "ic": "esporte"
+          },
+          {
+            "nome": "Infiltrações",
+            "desc": "Procedimento no consultório, quando indicado após avaliação.",
+            "ic": "infiltracao"
+          }
+        ],
+        "face": ""
+      },
+      "editavel": true,
+      "prof": {
+        "quem": "O médico",
+        "esp": "Especialidade do médico",
+        "espEx": "Ex.: Ortopedista",
+        "reg": "Registro (CRM e RQE)",
+        "regEx": "Ex.: CRM-SP 123456 · RQE 7890",
+        "resp": "Ex.: Dr. Paulo Lima",
+        "conselho": "CFM",
+        "respTit": "Diretor técnico"
+      }
     },
     {
       "id": "odonto-a",
