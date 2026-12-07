@@ -17,7 +17,7 @@ Mudanças em relação à referência, por regra (CFO e sem fatos inventados):
 - O selo "Pain-Free 4.9/5" sobre a foto virou o cartão com nome, especialidade e CRO.
 - "Watch video" saiu: o topo tem uma só ação principal.
 - O topo sempre tem foto: sem foto do cliente, usa `assets/hero.jpg` (Unsplash, licença livre),
-  uma paciente sorrindo no consultório, como na referência.
+  uma dentista atendendo no consultório (refletor e espelho), para entender o serviço na hora.
 - Os rótulos pequenos acima dos títulos ("Our Expertise") saíram: o título fala sozinho.
 
 ## Cores

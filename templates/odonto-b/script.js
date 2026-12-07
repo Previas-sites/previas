@@ -178,7 +178,7 @@
   const hero = $('#inicio');
   const quemTxt = PRO ? [pro.especialidade, pro.cro].filter(mostra).join(' · ') : ['Responsável técnico', rt.cro].filter(mostra).join(' · ');
   hero.innerHTML = `
-    <div class="hero-foto">${foto(IM.hero || IM.heroPadrao, !IM.hero ? 'Paciente sorrindo no consultório odontológico' : PRO ? `${pro.nome} no consultório` : `Consultório da ${C.nome}`, 'Foto do consultório, da equipe ou do profissional', 1600, 1100, { cedo: true })}</div>
+    <div class="hero-foto">${foto(IM.hero || IM.heroPadrao, !IM.hero ? 'Dentista atendendo no consultório odontológico' : PRO ? `${pro.nome} no consultório` : `Consultório da ${C.nome}`, 'Foto do consultório, da equipe ou do profissional', 1600, 1100, { cedo: true })}</div>
     <div class="hero-in">
       <div class="hero-txt">
         <h1 class="h1" id="hero-t" data-entra>${titulo(T.heroTitulo, true)}</h1>
@@ -429,7 +429,7 @@
     $$('input[placeholder]').forEach((i) => i.removeAttribute('placeholder')); // o print não entende o :focus do rótulo flutuante
     $$('img[data-ph]').forEach((im) => {
       if (im.closest('.marca')) return;
-      const vira = () => { if (!im.isConnected || !im.naturalWidth) return; const d = document.createElement('div'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', im.alt); d.style.cssText = `width:100%;height:100%;background:url("${im.currentSrc || im.src}") ${im.closest('.hero-foto') ? '60% 30%' : 'center'}/cover no-repeat`; im.replaceWith(d); };
+      const vira = () => { if (!im.isConnected || !im.naturalWidth) return; const d = document.createElement('div'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', im.alt); d.style.cssText = `width:100%;height:100%;background:url("${im.currentSrc || im.src}") ${im.closest('.hero-foto') ? '88% 30%' : 'center'}/cover no-repeat`; im.replaceWith(d); };
       if (im.complete) vira(); else im.addEventListener('load', vira, { once: true });
     });
   }

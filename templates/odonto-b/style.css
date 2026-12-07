@@ -132,7 +132,7 @@ html { scrollbar-color: var(--azul) var(--gelo-2); }
 /* ---------- topo (hero) ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--marinho-900); color: #fff; padding: 168px 0 96px; min-height: min(100svh, 880px); display: flex; align-items: center; }
 .hero-foto { position: absolute; inset: 0 0 0 36%; z-index: -2; }
-.hero-foto > img, .hero-foto > .ph { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.hero-foto > img, .hero-foto > .ph { width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; }
 @media (min-width: 981px) { .hero-foto > .ph { padding-right: 46%; } }
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
