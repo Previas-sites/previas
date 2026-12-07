@@ -20,9 +20,9 @@
       "formato": "site",
       "nome": "Azul Confiança",
       "descricao": "Marinho e azul claro. Topo com foto e horário de hoje, tratamentos em destaque, animações no site.",
-      "thumb": "templates/odonto-b/thumb.png",
+      "thumb": "templates/odonto-b/thumb.png?v=3",
       "fotos": [
-        "templates/odonto-b/assets/hero.jpg"
+        "templates/odonto-b/assets/hero.jpg?v=3"
       ],
       "padrao": {
         "tipo": "clinica",
