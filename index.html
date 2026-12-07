@@ -49,9 +49,13 @@
     else { falha('Prévia de site', 'Abra pelo link que você recebeu.'); return; }
     const meta = cat.templates.find((t) => t.id === tplId);
     if (!meta) { falha('Prévia indisponível', 'Este modelo não existe mais.'); return; }
-    const tpl = await (await fetch(`${base}templates/${tplId}/index.html`, { cache: 'no-cache' })).text();
-    let html = Previa.render(tpl, dados, base, meta);
-    html = html.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
+    let html;
+    if (meta.formato === 'site') { // modelo em pasta (config.js + script.js), com as animações
+      html = Previa.montaSite(await Previa.baixaSite(base, tplId), dados, meta, 'site', { noindex: true });
+    } else {
+      const tpl = await (await fetch(`${base}templates/${tplId}/index.html`, { cache: 'no-cache' })).text();
+      html = Previa.render(tpl, dados, base, meta).replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
+    }
     document.open(); document.write(html); document.close();
   } catch (e) {
     falha('Não consegui abrir a prévia', 'Tente de novo em instantes.');
