@@ -51,6 +51,13 @@
   const digitos = (n) => String(n || '').replace(/\D/g, '');
   const whatsLink = (n, msg) => { let d = digitos(n); if (d.length < 10) return ''; if (d.length <= 11) d = '55' + d; return `https://wa.me/${d}${msg ? '?text=' + encodeURIComponent(msg) : ''}`; };
   const instaUser = (s) => String(s || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '').replace(/[^\w.]/g, '');
+  // Facebook: aceita o endereço inteiro, facebook.com/pagina ou só o nome da página
+  const faceUrl = (s) => {
+    s = String(s || '').trim(); if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return /^https:\/\/([\w-]+\.)?(facebook|fb)\.com\//i.test(url(s)) ? url(s) : '';
+    const u = s.replace(/^(www\.|m\.)?(facebook|fb)\.com\//i, '').replace(/^@/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    return /^[\w.\-/=]+$/.test(u) ? `https://www.facebook.com/${u}` : '';
+  };
   const sigla = (nome) => String(nome || '').replace(/\b(dra?|cl[ií]nica|odonto(logia)?|studio|est[eé]tica|sal[aã]o|de|da|do|e)\b\.?/gi, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'A';
 
   // completa os dados com o que o template usa: links prontos, paleta, fotos com endereço inteiro
@@ -155,13 +162,14 @@
       responsavelTecnico: { nome: resp, cro: reg },
       cidade: String(d.cidade || '').trim(), endereco: String(d.endereco || '').trim(), mapa: '',
       telefone: '', email: '', whatsapp: z.length >= 12 ? z : '',
-      redes: { instagram: ig ? `https://instagram.com/${ig}` : '', facebook: '' },
+      redes: { instagram: ig ? `https://instagram.com/${ig}` : '', facebook: faceUrl(d.face) },
       horarios: hz || Object.fromEntries(DIAS.map((x) => [x, []])),
       horarioTexto: hz ? '' : String(d.horario || '').trim(),
       ...(hexOk(d.cores && d.cores.primaria) ? { cores: { primaria: d.cores.primaria } } : {}),
       imagens: { logo: url(d.logo) || (d.logo ? foto(d.logo) : ''), hero: foto(fotos.hero), sobre: foto(fotos.sobre), espaco: galeria, compartilhar: foto(fotos.hero) },
       secoes: { sobre: sec.sobre !== false, tratamentos: sec.tratamentos !== false, espaco: sec.espaco !== false && galeria.length > 0, depoimentos: sec.depoimentos !== false, faq: sec.faq !== false, contato: true },
       tratamentos: (d.servicos || []).filter((s) => s && String(s.nome || '').trim()).slice(0, 9).map((s) => ({ icone: s.ic || 'dente', nome: String(s.nome).trim(), texto: String(s.desc || '').trim() })),
+      textosEditados: d.textos && typeof d.textos === 'object' && !Array.isArray(d.textos) ? { ...d.textos } : {},
       esconderMarcas: opc.marcas !== true
     };
   }

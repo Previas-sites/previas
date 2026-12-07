@@ -85,6 +85,81 @@
       }
     },
     {
+      "id": "odonto-c",
+      "nicho": "odonto",
+      "formato": "site",
+      "nome": "Azul Confiança · Dentista",
+      "descricao": "Versão do Azul Confiança para um dentista: topo limpo com foto de dentista homem, Facebook no contato e todos os textos editáveis com um clique.",
+      "thumb": "templates/odonto-c/thumb.png?v=1",
+      "fotos": [
+        "templates/odonto-c/assets/hero.jpg?v=1"
+      ],
+      "padrao": {
+        "tipo": "profissional",
+        "nome": "Dr. Rafael Moreira",
+        "especialidade": "Clínico geral",
+        "cidade": "Campinas",
+        "whats": "",
+        "insta": "",
+        "endereco": "Rua das Flores, 120 - Centro",
+        "horario": "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+        "responsavel": "",
+        "registro": "",
+        "cores": {
+          "primaria": "#1f5aa6"
+        },
+        "fotos": {
+          "hero": "",
+          "sobre": "",
+          "galeria": []
+        },
+        "secoes": {
+          "sobre": true,
+          "tratamentos": true,
+          "espaco": true,
+          "depoimentos": true,
+          "faq": true
+        },
+        "servicos": [
+          {
+            "nome": "Avaliação e prevenção",
+            "desc": "Consulta completa e orientação para cuidar da saúde bucal.",
+            "ic": "avaliacao"
+          },
+          {
+            "nome": "Limpeza",
+            "desc": "Remoção de placa e tártaro com orientação de higiene.",
+            "ic": "limpeza"
+          },
+          {
+            "nome": "Clareamento",
+            "desc": "Indicado após avaliação e acompanhado de perto.",
+            "ic": "clareamento"
+          },
+          {
+            "nome": "Ortodontia",
+            "desc": "Aparelhos e alinhadores para a posição dos dentes.",
+            "ic": "ortodontia"
+          },
+          {
+            "nome": "Implantes",
+            "desc": "Reposição de dentes perdidos, planejada caso a caso.",
+            "ic": "implante"
+          },
+          {
+            "nome": "Odontopediatria",
+            "desc": "Atendimento para crianças com paciência e cuidado.",
+            "ic": "infantil"
+          }
+        ],
+        "face": ""
+      },
+      "sem": [
+        "insta"
+      ],
+      "editavel": true
+    },
+    {
       "id": "odonto-a",
       "nicho": "odonto",
       "nome": "Sorriso Clean",
