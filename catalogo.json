@@ -90,7 +90,8 @@
             "ic": "infantil"
           }
         ]
-      }
+      },
+      "editavel": true
     },
     {
       "id": "odonto-c",

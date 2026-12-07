@@ -347,6 +347,40 @@
     </div>
   </div>`;
 
+  /* ---------- textos editados na Biblioteca ---------- */
+  // Cada texto do site ganha data-txt (seção + código do texto original). C.textosEditados = { chave: 'texto novo' }
+  // troca o texto; texto vazio some. O que tem campo próprio (nome, horários, contato, serviços, formulário) fica de fora.
+  (() => {
+    const ED = C.textosEditados && typeof C.textosEditados === 'object' ? C.textosEditados : {};
+    const FORA = '.marca, .vidro, .hero-resp, .c-trat, .form, .infos, .horas, .mapa, .cartao-resp, .rod-in > div:not(:first-child), .rod-base .resp, .zap, .estrelas, .seta, svg, script, style';
+    const ok = (c) => (/^(EM|I|BR)$/.test(c.tagName) || (c.tagName === 'SPAN' && c.classList.contains('linha'))) && [...c.children].every(ok);
+    const unidade = (el) => !el.closest(FORA) && tem(el.textContent) && [...el.children].every(ok);
+    const codigo = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+    const limpa = (s) => String(s).replace(/\s*\[CONFIRMAR COM O CLIENTE\]\.?/g, '').replace(/\s+/g, ' ').trim();
+    const marca = (raiz, nome) => {
+      const anda = (el) => {
+        if (el.closest(FORA)) return;
+        if (unidade(el)) {
+          const ls = [...el.children].filter((c) => c.classList.contains('linha'));
+          ls.slice(0, -1).forEach((l) => l.appendChild(document.createTextNode(' '))); // linhas viram palavras ao editar
+          const k = `${nome}:${codigo(limpa(el.textContent))}`; el.dataset.txt = k;
+          if (Object.prototype.hasOwnProperty.call(ED, k)) {
+            const v = String(ED[k] ?? '').replace(/\s+/g, ' ').trim();
+            if (!v) (el.closest('.btn') || el).style.display = 'none'; // botão sem texto some inteiro
+            else if (ls.length) el.innerHTML = `<span class="linha">${esc(v)}</span>`;
+            else el.textContent = v;
+          }
+          return;
+        }
+        [...el.children].forEach(anda);
+      };
+      anda(raiz);
+    };
+    marca($('#topo'), 'topo');
+    $$('main > section').forEach((s) => marca(s, s.id));
+    marca($('#rodape'), 'rodape');
+  })();
+
   // WhatsApp fixo
   const zap = $('[data-zap]'); zap.href = zapLink(); if (!temZap) { zap.removeAttribute('target'); } zap.innerHTML = ZAP('#ffffff');
 
