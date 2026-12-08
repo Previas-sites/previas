@@ -175,7 +175,8 @@
   }
 
   // JSON dentro de <script> sem deixar nenhum texto fechar a tag
-  const jsonSeguro = (o) => JSON.stringify(o).replace(/</g, '\u003c').replace(/[\u2028\u2029]/g, (c) => (c === '\u2028' ? '\u2028' : '\u2029'));
+  // troca < e as quebras de linha especiais pelo código \uXXXX (texto), para nenhum dado fechar o <script>
+  const jsonSeguro = (o) => JSON.stringify(o).replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   const semFecha = (s) => String(s).replace(/<\/(script|style)/gi, '<\\/$1');
 
   // um HTML só, pronto para srcdoc ou document.write. modo: 'site' (com animação), 'editor' ou 'print'
